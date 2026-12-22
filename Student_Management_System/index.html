@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <h2>Student<br>Management<br>System</h2>
+      <p>Manage • Track • Calculate</p>
+    </div>
+    <nav>
+      <a class="active" href="#home">⌂ <span>Home</span></a>
+      <a href="#records">▣ <span>Student Records</span></a>
+      <a href="#add">＋ <span>Add Student</span></a>
+      <a href="#results">▥ <span>View Results</span></a>
+    </nav>
+    <div class="sidebar-note">🎓<br><b>Learn Today...<br>Lead Tomorrow</b></div>
+  </aside>
+
+  <main id="home">
+    <header class="hero">
+      <div>
+        <h1>Welcome to <span>Student Management System!</span></h1>
+        <p>Manage student records easily and efficiently.</p>
+      </div>
+      <div class="hero-cap">🎓</div>
+    </header>
+
+    <section class="stats">
+      <article class="stat blue"><div class="stat-icon">👥</div><div><strong id="totalCount">0</strong><p>Total Students</p></div></article>
+      <article class="stat green"><div class="stat-icon">✓</div><div><strong id="passCount">0</strong><p>Passed Students</p></div></article>
+      <article class="stat orange"><div class="stat-icon">🏆</div><div><strong id="topName">—</strong><p>Top Performer</p></div></article>
+      <article class="stat purple"><div class="stat-icon">📈</div><div><strong id="highest">0%</strong><p>Highest Percentage</p></div></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel records" id="records">
+        <div class="panel-heading"><h2>☷ Student Records</h2><button class="secondary" id="refreshBtn">↻ Refresh</button></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Name</th><th>ID</th><th>Department</th><th>Marks</th><th>Grade</th><th>Actions</th></tr></thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel actions" id="add">
+        <div class="panel-heading"><h2>🏆 Quick Actions</h2></div>
+        <form id="studentForm">
+          <label>Student name<input id="name" required maxlength="60" placeholder="Enter student name"></label>
+          <label>Student ID<input id="studentId" required maxlength="25" placeholder="e.g. BSAI001"></label>
+          <label>Department<input id="department" required maxlength="60" placeholder="e.g. Artificial Intelligence"></label>
+          <label>Marks (0–100)<input id="marks" type="number" min="0" max="100" step="0.01" required placeholder="Enter marks"></label>
+          <button class="primary" type="submit">＋ Add Student</button>
+        </form>
+        <div class="action-row">
+          <input id="search" placeholder="Search by student ID">
+          <button class="secondary" id="searchBtn" type="button">Search</button>
+        </div>
+        <p class="message" id="message" aria-live="polite">Connecting to C++ backend...</p>
+      </article>
+    </section>
+
+    <section class="bottom-grid" id="results">
+      <article class="panel">
+        <div class="panel-heading"><h2>▥ Grade Distribution</h2></div>
+        <div class="grade-summary" id="gradeSummary">Loading student results...</div>
+      </article>
+      <article class="panel best">
+        <div class="panel-heading"><h2>⭐ Best Student</h2></div>
+        <div class="best-content"><div class="trophy">🏆</div><div><h2 id="bestStudent">—</h2><p id="bestDetails">Waiting for records...</p></div></div>
+      </article>
+    </section>
+    <footer>CS120 • Programming Fundamentals • Student Management System • C++ Backend</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
